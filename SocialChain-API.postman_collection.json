@@ -1,0 +1,172 @@
+{
+	"info": {
+		"_postman_id": "socialchain-api-collection",
+		"name": "SocialChain API",
+		"description": "Coleção de APIs para o SocialChain - Automação de Postagens",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						""
+					]
+				},
+				"description": "Verifica se a API está funcionando"
+			},
+			"response": []
+		},
+		{
+			"name": "Gerar Posts",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/posts/generate?topic={{topic}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"posts",
+						"generate"
+					],
+					"query": [
+						{
+							"key": "topic",
+							"value": "{{topic}}",
+							"description": "Tópico para gerar posts"
+						}
+					]
+				},
+				"description": "Gera posts para LinkedIn, Facebook e Instagram a partir de um tópico"
+			},
+			"response": []
+		},
+		{
+			"name": "Agendar Post",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"when\": \"2024-12-25T10:00:00Z\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/posts/{{post_id}}/schedule",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"posts",
+						"{{post_id}}",
+						"schedule"
+					]
+				},
+				"description": "Agenda um post para ser publicado em uma data específica"
+			},
+			"response": []
+		},
+		{
+			"name": "Publicar Post",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/posts/{{post_id}}/publish",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"posts",
+						"{{post_id}}",
+						"publish"
+					]
+				},
+				"description": "Publica um post imediatamente nas redes sociais"
+			},
+			"response": []
+		},
+		{
+			"name": "Exportar Analytics (CSV)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/analytics/",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"analytics",
+						""
+					]
+				},
+				"description": "Exporta métricas de todos os posts em formato CSV"
+			},
+			"response": []
+		},
+		{
+			"name": "Documentação da API",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/docs",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"docs"
+					]
+				},
+				"description": "Acessa a documentação interativa da API (Swagger UI)"
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"description": "URL base da API SocialChain"
+		},
+		{
+			"key": "topic",
+			"value": "Inteligência Artificial",
+			"description": "Tópico para gerar posts"
+		},
+		{
+			"key": "post_id",
+			"value": "1",
+			"description": "ID do post para agendar/publicar"
+		}
+	]
+}
